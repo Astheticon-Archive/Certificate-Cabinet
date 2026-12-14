@@ -14,3 +14,7 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the Oxlint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+
+## Archived designs
+
+The annotated tag `cabinet-v1` holds the filing-cabinet version of this portfolio. Run `git checkout cabinet-v1` to view it, and run `git checkout main` (or `git checkout master` if on the `master` branch) to return to the latest work.
