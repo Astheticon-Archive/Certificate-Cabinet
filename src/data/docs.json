@@ -1,0 +1,126 @@
+{
+  "profile": {
+    "name": "Joel",
+    "tagline": "Aspiring software developer building clean, reliable web applications.",
+    "projectsUrl": "https://example.com/projects",
+    "cabinetHint": "Choose a drawer to browse my certificates."
+  },
+  "resume": {
+    "title": "Resume",
+    "file": "/docs/thumbs/resume.svg",
+    "thumb": "/docs/thumbs/resume.svg"
+  },
+  "groups": [
+    {
+      "slug": "certifications",
+      "name": "Professional Certifications",
+      "plate": "Certifications",
+      "blurb": "Industry-recognised certifications across cloud architecture and software development."
+    },
+    {
+      "slug": "courses",
+      "name": "Course Completions",
+      "plate": "Courses",
+      "blurb": "Structured technical courses covering programming fundamentals, SQL, and data analysis."
+    },
+    {
+      "slug": "workshops",
+      "name": "Workshops & Training",
+      "plate": "Workshops",
+      "blurb": "Hands-on engineering workshops and collaborative product design sprints."
+    },
+    {
+      "slug": "awards",
+      "name": "Awards & Achievements",
+      "plate": "Awards",
+      "blurb": "Competition placements and recognitions from hackathons and coding challenges."
+    }
+  ],
+  "docs": [
+    {
+      "id": "clowde-cloud-practitioner",
+      "group": "certifications",
+      "title": "Clowde Certified Cloud Practitioner",
+      "issuer": "Clowde Academy",
+      "date": "2026-02",
+      "thumb": "/docs/thumbs/clowde-cloud-practitioner.svg",
+      "file": "/docs/thumbs/clowde-cloud-practitioner.svg",
+      "verifyUrl": "https://example.com/verify/clowde-cloud-practitioner"
+    },
+    {
+      "id": "nimbus-associate-developer",
+      "group": "certifications",
+      "title": "Nimbus Associate Developer",
+      "issuer": "Nimbus Systems",
+      "date": "2025-10",
+      "thumb": "/docs/thumbs/nimbus-associate-developer.svg",
+      "file": "/docs/thumbs/nimbus-associate-developer.svg",
+      "verifyUrl": "https://example.com/verify/nimbus-associate-developer"
+    },
+    {
+      "id": "pythonia-python-fundamentals",
+      "group": "courses",
+      "title": "Python Programming Fundamentals",
+      "issuer": "Pythonia Learning",
+      "date": "2025-06",
+      "thumb": "/docs/thumbs/pythonia-python-fundamentals.svg",
+      "file": "/docs/thumbs/pythonia-python-fundamentals.svg",
+      "verifyUrl": "https://example.com/verify/pythonia-python-fundamentals"
+    },
+    {
+      "id": "dataloom-sql-analysis",
+      "group": "courses",
+      "title": "SQL & Data Analysis Essentials",
+      "issuer": "Dataloom",
+      "date": "2025-08",
+      "thumb": "/docs/thumbs/dataloom-sql-analysis.svg",
+      "file": "/docs/thumbs/dataloom-sql-analysis.svg",
+      "verifyUrl": "https://example.com/verify/dataloom-sql-analysis"
+    },
+    {
+      "id": "gitlane-git-workshop",
+      "group": "workshops",
+      "title": "Git & Team Collaboration Workshop",
+      "issuer": "Gitlane",
+      "date": "2025-04",
+      "thumb": "/docs/thumbs/gitlane-git-workshop.svg",
+      "file": "/docs/thumbs/gitlane-git-workshop.svg",
+      "verifyUrl": null
+    },
+    {
+      "id": "pixelforge-uiux-sprint",
+      "group": "workshops",
+      "title": "UI/UX Design Sprint Workshop",
+      "issuer": "Pixelforge Labs",
+      "date": "2026-01",
+      "thumb": "/docs/thumbs/pixelforge-uiux-sprint.svg",
+      "file": "/docs/thumbs/pixelforge-uiux-sprint.svg",
+      "verifyUrl": null
+    },
+    {
+      "id": "hacknova-runner-up",
+      "group": "awards",
+      "title": "Hackathon Runner-Up (2nd Place)",
+      "issuer": "HackNova",
+      "date": "2025-12",
+      "thumb": "/docs/thumbs/hacknova-runner-up.svg",
+      "file": "/docs/thumbs/hacknova-runner-up.svg",
+      "verifyUrl": "https://example.com/verify/hacknova-runner-up"
+    },
+    {
+      "id": "codearena-top-10",
+      "group": "awards",
+      "title": "Top 10 Finalist, Algorithm Challenge",
+      "issuer": "CodeArena",
+      "date": "2026-04",
+      "thumb": "/docs/thumbs/codearena-top-10.svg",
+      "file": "/docs/thumbs/codearena-top-10.svg",
+      "verifyUrl": null
+    }
+  ],
+  "pinned": [
+    "clowde-cloud-practitioner",
+    "nimbus-associate-developer",
+    "hacknova-runner-up"
+  ]
+}

@@ -1,0 +1,400 @@
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --lift-p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.cabinet {
+  --lean: 0.3;
+  --stack-top: 72px;
+  --step: 34px;
+  --tail: 36px;
+  --front-h: 64px;
+  --m: 24px;
+  --lift-dist: 28px;
+  --stage-w: 760px;
+  --plate-w: 11rem;
+  --doc-w: 380px;
+  --slot-step: 0.35;
+  --tab-frac: 0.3;
+  --tab-min: 140px;
+  --tab-max: 240px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 12px;
+  padding-right: calc(
+    var(--lean) * (var(--stack-top) + var(--step) * (var(--max-n) - 1) + var(--tail))
+  );
+}
+
+@media (max-width: 639px) {
+  .cabinet {
+    --lean: 0.18;
+    --stack-top: 64px;
+    --step: 32px;
+    --front-h: 60px;
+    --m: 14px;
+    --lift-dist: 20px;
+    --stage-w: 100%;
+    --plate-w: 9.5rem;
+    --slot-step: 0.5;
+    --tab-frac: 0.46;
+    --tab-min: 96px;
+    --tab-max: 200px;
+  }
+}
+
+.drawer {
+  --p: 0;
+  --open-h: calc(var(--stack-top) + var(--step) * (var(--n) - 1) + var(--tail));
+  --h: calc(var(--open-h) * var(--p));
+  --depth: var(--h);
+  --dxo: calc(var(--h) * var(--lean));
+  --dxr: calc(var(--depth) * var(--lean));
+  --opening: polygon(0 100%, calc(100% - var(--dxo)) 100%, 100% 0, var(--dxo) 0);
+  transition: --p 300ms ease-in-out;
+}
+
+.drawer[data-open="true"] {
+  --p: 1;
+  transition-duration: 400ms;
+  transition-timing-function: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.drawer-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--stage-w));
+  margin-left: 0;
+  height: calc(var(--h) + var(--front-h));
+}
+
+.face,
+.rim,
+.shade,
+.lip {
+  position: absolute;
+  pointer-events: none;
+}
+
+.face-floor,
+.face-back,
+.face-left,
+.rim-left,
+.shade {
+  top: 0;
+  left: 0;
+  width: calc(100% + var(--dxo));
+  height: var(--h);
+}
+
+.face-floor {
+  z-index: 0;
+  clip-path: var(--opening);
+  background: var(--drawer-floor);
+}
+
+.face-back {
+  z-index: 0;
+  clip-path: polygon(
+    var(--dxo) 0,
+    100% 0,
+    100% min(var(--front-h), 100%),
+    var(--dxo) min(var(--front-h), 100%)
+  );
+  background: var(--drawer-back);
+}
+
+.face-left {
+  z-index: 0;
+  clip-path: polygon(
+    0 100%,
+    var(--dxo) 0,
+    var(--dxo) min(var(--front-h), 100%),
+    calc(var(--lean) * var(--front-h)) 100%
+  );
+  background: var(--drawer-wall-left);
+}
+
+.rim-left {
+  z-index: 0;
+  clip-path: polygon(0 100%, var(--dxo) 0, calc(var(--dxo) + 2px) 0, 2px 100%);
+  background: var(--drawer-rim);
+}
+
+.face-right,
+.rim-right {
+  left: 100%;
+  top: calc(var(--h) - var(--depth));
+  width: var(--dxr);
+  height: calc(var(--depth) + var(--front-h));
+  z-index: 1;
+}
+
+.face-right {
+  clip-path: polygon(
+    0 calc(100% - var(--front-h)),
+    100% 0,
+    100% var(--front-h),
+    0 100%
+  );
+  background: var(--face-side);
+}
+
+.rim-right {
+  clip-path: polygon(
+    0 calc(100% - var(--front-h)),
+    100% 0,
+    100% 2px,
+    0 calc(100% - var(--front-h) + 2px)
+  );
+  background: var(--drawer-rim);
+}
+
+.folders-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--h);
+  z-index: 2;
+  clip-path: inset(calc(-400px * var(--p)) -400px 0 -400px);
+}
+
+.shade {
+  z-index: 3;
+  clip-path: var(--opening);
+  background: linear-gradient(to bottom, transparent calc(100% - 44px), var(--shade-bottom));
+}
+
+.lip {
+  z-index: 4;
+  top: calc(var(--h) - 6px);
+  left: 0;
+  width: 100%;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--front-lip);
+  opacity: calc(var(--p) * 10);
+}
+
+.drawer-front {
+  position: absolute;
+  top: var(--h);
+  left: 0;
+  width: 100%;
+  height: var(--front-h);
+  z-index: 5;
+  display: grid;
+  grid-template-columns: var(--plate-w) 1fr auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0 24px;
+  border-radius: 8px;
+  background-color: var(--drawer-front);
+  background-image: linear-gradient(180deg, var(--front-sheen-top), var(--front-sheen-bottom));
+  box-shadow: inset 0 1px 0 var(--front-highlight), var(--shadow-front-closed);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 150ms ease-out,
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.drawer[data-open="true"] .drawer-front {
+  box-shadow: inset 0 1px 0 var(--front-highlight), var(--shadow-front-open);
+}
+
+.drawer[data-open] .drawer-front:is(:hover, :focus-visible) {
+  background-color: var(--drawer-front-hover);
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 var(--front-highlight), var(--shadow-front-hover);
+}
+
+.drawer[data-open="false"] .drawer-front:is(:hover, :focus-visible) .drawer-pull {
+  background: var(--pull-hover-bg);
+}
+
+.drawer[data-open="true"] .drawer-front:is(:hover, :focus-visible) .drawer-pull {
+  background: var(--pull-current-bg-hover);
+}
+
+.drawer-plate {
+  width: var(--plate-w);
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .drawer-front {
+    grid-template-columns: var(--plate-w) 1fr;
+    padding: 0 16px;
+  }
+}
+
+.drawer-pull {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--drawer-text);
+  background: var(--handle-well);
+  box-shadow: var(--shadow-handle-well);
+  white-space: nowrap;
+  transition: background-color 150ms ease-out;
+}
+
+.drawer[data-open="true"] .drawer-pull {
+  background: var(--pull-current-bg);
+  border: 1px solid var(--pull-current-border);
+  box-shadow: none;
+  padding: 0 13px;
+}
+
+@media (max-width: 639px) {
+  .drawer-pull {
+    justify-self: end;
+  }
+}
+
+.folder-hit,
+.folder {
+  --slot: var(--slot3);
+  --rest-top: calc((var(--stack-top) + var(--step) * var(--i)) * var(--p));
+  --depth-f: calc(var(--h) - var(--rest-top));
+}
+
+@media (max-width: 639px) {
+  .folder-hit,
+  .folder {
+    --slot: var(--slot2);
+  }
+}
+
+.folder-hit {
+  position: absolute;
+  z-index: 60;
+  top: calc(var(--rest-top) - 22px);
+  height: 22px;
+  left: calc(
+    var(--m) + var(--lean) * var(--depth-f) + (100% - 2 * var(--m)) * var(--slot-step) *
+      var(--slot)
+  );
+  width: clamp(var(--tab-min), calc((100% - 2 * var(--m)) * var(--tab-frac)), var(--tab-max));
+  background: transparent;
+  cursor: pointer;
+}
+
+.folder {
+  position: absolute;
+  pointer-events: none;
+  top: calc(var(--rest-top) - var(--lift-dist) * var(--lift-p));
+  left: calc(var(--m) + var(--lean) * (var(--depth-f) + var(--lift-dist) * var(--lift-p)));
+  width: calc(100% - 2 * var(--m));
+  height: calc(var(--open-h) + 12px);
+  border-radius: 0 10px 0 0;
+  background-color: var(--folder-bg);
+  background-image: linear-gradient(180deg, var(--folder-sheen-top), var(--folder-sheen-bottom));
+  box-shadow: var(--shadow-folder);
+  border-top: 1px solid var(--folder-border);
+  z-index: calc(var(--i) + 1);
+  --lift-p: 0;
+  transition:
+    --lift-p 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms,
+    z-index 0s linear 300ms;
+}
+
+.folder-hit:is(:hover, :focus-visible) + .folder {
+  --lift-p: 1;
+  z-index: 50;
+  transition-delay: 0s, 0s;
+}
+
+.folder-tab {
+  position: absolute;
+  top: -22px;
+  height: 22px;
+  left: calc(100% * var(--slot-step) * var(--slot));
+  width: clamp(var(--tab-min), calc(100% * var(--tab-frac)), var(--tab-max));
+  border-radius: 8px 8px 0 0;
+  background-color: var(--folder-bg);
+  background-image: linear-gradient(180deg, var(--folder-sheen-top), var(--folder-sheen-bottom));
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.folder-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent-highlight);
+  opacity: var(--lift-p);
+}
+
+.doc-pop {
+  position: absolute;
+  bottom: calc(100% + 32px);
+  left: min(
+    calc(100% * var(--slot-step) * var(--slot) - 8px),
+    calc(100% - var(--doc-w) + var(--m))
+  );
+  width: var(--doc-w);
+  aspect-ratio: 1200 / 850;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--folder-1);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-doc-pop);
+  opacity: var(--lift-p);
+  transform: translateY(calc((1 - var(--lift-p)) * 16px));
+  pointer-events: none;
+}
+
+.doc-pop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 639px), (hover: none) {
+  .doc-pop {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer-front,
+  .drawer-pull,
+  .folder {
+    transition: none;
+  }
+
+  .drawer[data-open] .drawer-front:is(:hover, :focus-visible) {
+    transform: none;
+  }
+
+  .doc-pop {
+    transform: none;
+  }
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-label="Joel Resume">
+  <rect width="1200" height="850" fill="#f7f1ea" />
+  <rect x="210" y="42" width="780" height="766" rx="4" fill="#ffffff" stroke="#545e75" stroke-opacity="0.24" stroke-width="2" />
+
+  <text x="270" y="122" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#161512">Joel</text>
+  <rect x="270" y="142" width="260" height="12" rx="6" fill="#545e75" fill-opacity="0.32" />
+  <line x1="270" y1="176" x2="930" y2="176" stroke="#161512" stroke-opacity="0.16" stroke-width="2" />
+
+  <rect x="270" y="208" width="140" height="14" rx="4" fill="#161512" fill-opacity="0.72" />
+  <rect x="270" y="236" width="640" height="12" rx="6" fill="#545e75" fill-opacity="0.22" />
+  <rect x="270" y="260" width="580" height="12" rx="6" fill="#545e75" fill-opacity="0.22" />
+
+  <rect x="270" y="314" width="160" height="14" rx="4" fill="#161512" fill-opacity="0.72" />
+  <rect x="270" y="346" width="280" height="13" rx="6" fill="#161512" fill-opacity="0.45" />
+  <rect x="780" y="346" width="150" height="12" rx="6" fill="#545e75" fill-opacity="0.28" />
+  <rect x="270" y="372" width="610" height="11" rx="5.5" fill="#545e75" fill-opacity="0.2" />
+  <rect x="270" y="394" width="560" height="11" rx="5.5" fill="#545e75" fill-opacity="0.2" />
+
+  <rect x="270" y="432" width="240" height="13" rx="6" fill="#161512" fill-opacity="0.45" />
+  <rect x="780" y="432" width="150" height="12" rx="6" fill="#545e75" fill-opacity="0.28" />
+  <rect x="270" y="458" width="625" height="11" rx="5.5" fill="#545e75" fill-opacity="0.2" />
+  <rect x="270" y="480" width="540" height="11" rx="5.5" fill="#545e75" fill-opacity="0.2" />
+
+  <rect x="270" y="538" width="150" height="14" rx="4" fill="#161512" fill-opacity="0.72" />
+  <rect x="270" y="568" width="320" height="13" rx="6" fill="#161512" fill-opacity="0.42" />
+  <rect x="270" y="592" width="460" height="11" rx="5.5" fill="#545e75" fill-opacity="0.2" />
+
+  <rect x="270" y="648" width="110" height="14" rx="4" fill="#161512" fill-opacity="0.72" />
+  <rect x="270" y="678" width="120" height="22" rx="4" fill="#545e75" fill-opacity="0.18" />
+  <rect x="404" y="678" width="140" height="22" rx="4" fill="#545e75" fill-opacity="0.18" />
+  <rect x="558" y="678" width="110" height="22" rx="4" fill="#545e75" fill-opacity="0.18" />
+  <rect x="682" y="678" width="150" height="22" rx="4" fill="#545e75" fill-opacity="0.18" />
+  <rect x="270" y="714" width="160" height="22" rx="4" fill="#545e75" fill-opacity="0.18" />
+  <rect x="444" y="714" width="130" height="22" rx="4" fill="#545e75" fill-opacity="0.18" />
+</svg>
